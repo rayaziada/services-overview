@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Improve your memory, ladies</title>
+<meta name="claude:search" content="A solo memory game for a group of friends about the geography of Palestine. Each player taps her photo icon, then plays five rounds: repeating cities on a map, matching pairs, recalling a road trip, geography questions and personal memories. Deep red with embroidery patterns. Also a brain training or trivia game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Lalezar&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#9c1230;color:#2a0b12;font:500 17px/1.5 Cairo,system-ui,sans-serif;overflow-x:clip}
+#top{height:34px;background:#5f071b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='34' shape-rendering='crispEdges'%3E%3Cg fill='%23fff'%3E%3Cpath d='M15 5h4v4h4v4h4v8h-4v4h-4v4h-4v-4h-4v-4H7v-8h4V9h4z'/%3E%3C/g%3E%3Cpath fill='%239c1230' d='M15 13h4v8h-4zM13 15h8v4h-8z'/%3E%3Cpath fill='%23ffc94d' d='M49 9h4v4h4v8h-4v4h-4v-4h-4v-8h4z'/%3E%3Cpath fill='%23128a8f' d='M49 15h4v4h-4zM34 15h4v4h-4zM64 15h4v4h-4z'/%3E%3C/svg%3E") center/68px 34px repeat-x}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:720px;margin:auto;padding:10px 16px;min-height:46px;color:#fff}
+header b{font-size:16px}header button{min-height:44px;background:#5f071b;color:#fff;padding:4px 16px;font-size:16px}
+main{max-width:720px;margin:auto;padding:4px 16px 40px}
+.card{background:#fff;border-radius:22px;padding:20px 18px}
+h1,h2{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.15;margin:0 0 8px}
+h1{font-size:clamp(38px,10vw,52px);color:#fff}h2{font-size:29px}
+.hero p{color:#fff;margin:0 0 18px;font-size:18px}p{margin:0 0 14px}
+button{font:700 17px/1.3 Cairo,system-ui,sans-serif;border:0;border-radius:14px;min-height:52px;padding:10px 14px;background:#fbe3e4;color:#2a0b12;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffc94d;outline-offset:2px;box-shadow:0 0 0 7px #2a0b12}
+button:disabled{cursor:default;color:#2a0b12}
+.go{background:#ffc94d;width:100%;margin-top:12px;font-size:19px}.alt{width:100%;margin-top:10px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-bottom:16px}
+.who button{background:none;color:#fff;padding:0;font-size:19px}
+.pic{display:grid;place-items:center;width:100%;max-width:130px;aspect-ratio:1;margin:0 auto 4px;border-radius:50%;border:5px solid #ffc94d;object-fit:cover;background:#128a8f;color:#fff;font:400 40px Lalezar}
+.pic.s{width:84px;margin:0;flex:none}
+.row{display:flex;gap:14px;align-items:center;margin-bottom:14px}.row p{margin:0}
+.other{display:flex;gap:8px}input,textarea{font:500 17px/1.5 Cairo,system-ui,sans-serif;border:2px solid #9c1230;border-radius:14px;padding:10px 14px;width:100%;background:#fff;color:#2a0b12}
+.other button{background:#ffc94d;flex:none}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ok{background:#128a8f;background:#bfe8df}.no{background:#d9ced0;text-decoration:line-through}
+#say{min-height:26px;margin:14px 0 0;font-weight:700}
+#map{direction:ltr;position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:1.578/2.2;border-radius:16px;overflow:hidden;background:#128a8f}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+.c{position:absolute;width:44px;height:44px;min-height:0;padding:0;margin:-22px;background:none;border-radius:50%;font-size:15px}
+.c i{position:absolute;inset:13px;border-radius:50%;background:#9c1230;border:3px solid #fff;transition:.15s}
+.c span{position:absolute;top:10px;left:35px;white-space:nowrap;line-height:24px}.c.l span{left:auto;right:35px}.c:not(.w) span{text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 5px #fff}.c.w span{color:#fff}.c.lit.l span{right:44px}.c.lit:not(.l) span{left:44px}
+.c.lit i{inset:3px;background:#ffc94d;border-color:#2a0b12}.c em{position:absolute;inset:0;font:800 17px/44px Cairo;z-index:1}
+.sea{position:absolute;left:5%;top:20%;color:#fff;font-size:15px}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pairs button{min-height:84px;padding:4px;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.pairs .dn{background:#9c1230 radial-gradient(circle,#ffc94d 0 8px,#fff 8px 12px,#0000 12px)}
+.pairs .up{background:#ffc94d}.pairs .ok{background:#bfe8df}
+ol{margin:0;padding:0;list-style:none;counter-reset:n}li{counter-increment:n;display:flex;gap:12px;align-items:center;font:400 26px/1.2 Lalezar;padding:9px 0;border-bottom:2px dashed #e6b9c0}
+li::before{content:counter(n);background:#9c1230;color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.bar{display:grid;grid-template-columns:8.5em 1fr;gap:10px;align-items:center;margin:8px 0;font-size:16px}.bar div{background:#f3d9dc;border-radius:9px;height:18px;overflow:hidden}.bar i{display:block;height:100%;background:#128a8f}
+.big{font:400 64px/1 Lalezar;color:#9c1230}
+label{display:block;font-weight:700;margin-bottom:8px}.mem{border-top:2px dashed #e6b9c0;padding:12px 0;overflow-wrap:anywhere}.mem p{margin:0 0 8px;white-space:pre-wrap}.mem button{min-height:44px;font-size:15px}
+@media(prefers-reduced-motion:reduce){.c i{transition:none}}
+</style></head><body><div id="top"></div>
+<header><b id="hd"></b></header><main id="m"></main>
+<script>{
+const $=i=>document.getElementById(i),m=$('m');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const P={diana:['Diana','ديانا'],raya:['Raya','رايا'],susu:['Susu','سوسو'],halla:['Halla','هلا'],hadil:['Hadil','هديل'],lama:['Lama','لمى']};
+// English only for now (D.lang stays 0); the Arabic text is kept unused.
+// name en, ar, lat, lon, label side (l = left, w = white text over sea)
+const C={acre:['Acre','عكا',32.93,35.08,'l w'],haifa:['Haifa','حيفا',32.79,34.99,'l w'],nazareth:['Nazareth','الناصرة',32.70,35.30,''],jenin:['Jenin','جنين',32.46,35.30,''],nablus:['Nablus','نابلس',32.22,35.26,''],jaffa:['Jaffa','يافا',32.05,34.75,'l w'],jericho:['Jericho','أريحا',31.86,35.46,''],jerusalem:['Jerusalem','القدس',31.78,35.23,'l'],hebron:['Hebron','الخليل',31.53,35.10,''],gaza:['Gaza','غزة',31.50,34.47,'l w'],beersheba:['Beersheba','بئر السبع',31.25,34.79,''],
+bethlehem:['Bethlehem','بيت لحم'],ramallah:['Ramallah','رام الله'],tulkarm:['Tulkarm','طولكرم'],safed:['Safed','صفد'],sebastia:['Sebastia','سبسطية']};
+const MAP=Object.keys(C).filter(k=>C[k][2]);
+const F={nablus:['Knafeh','كنافة'],hebron:['Blown glass','زجاج منفوخ'],jaffa:['Oranges','برتقال'],jericho:['Dates','تمور'],acre:['Sea walls','أسوار البحر'],haifa:['Mount Carmel','جبل الكرمل'],bethlehem:['Church of the Nativity','كنيسة المهد'],nazareth:['Church of the Annunciation','كنيسة البشارة'],jerusalem:['Dome of the Rock','قبة الصخرة'],gaza:['Sumaqiyya','سماقية']};
+// question, options (first is right), fact; each [en, ar]
+const Q=[
+[['Which of these cities is the lowest?','أي مدينة من هذه هي الأخفض؟'],[C.jericho,C.nablus,C.ramallah,C.hebron],['It lies about 250 m below sea level.','تقع على نحو 250 مترًا تحت سطح البحر.']],
+[['Which city is on the slopes of Mount Carmel?','أي مدينة تقع على سفوح جبل الكرمل؟'],[C.haifa,C.acre,C.gaza,C.jenin],['The mountain runs right down to the sea there.','ينحدر الجبل هناك حتى البحر.']],
+[['Which city lies between Mount Gerizim and Mount Ebal?','أي مدينة تقع بين جبلي جرزيم وعيبال؟'],[C.nablus,C.hebron,C.jericho,C.bethlehem],['Its old city sits in the valley between them.','تقع بلدتها القديمة في الوادي بينهما.']],
+[['Which old port city is famous for its sea walls?','أي مدينة ساحلية قديمة تشتهر بأسوارها البحرية؟'],[C.acre,C.jericho,C.nazareth,C.tulkarm],['Napoleon besieged it in 1799 and failed.','حاصرها نابليون عام 1799 وفشل.']],
+[['Which has the lowest shore on Earth?','أين يقع أخفض شاطئ على وجه الأرض؟'],[['Dead Sea','البحر الميت'],['Lake Tiberias','بحيرة طبريا'],['Red Sea','البحر الأحمر'],['Mediterranean','البحر المتوسط']],['Its salty water makes you float easily.','ماؤه المالح يجعلك تطفين بسهولة.']],
+[['Which river links Lake Tiberias to the Dead Sea?','أي نهر يصل بحيرة طبريا بالبحر الميت؟'],[['Jordan River','نهر الأردن'],['Nile','النيل'],['Litani','الليطاني'],['Euphrates','الفرات']],['It winds south through the Ghor valley.','يتعرج جنوبًا عبر الأغوار.']],
+[['Which city is home to the Church of the Nativity?','في أي مدينة تقع كنيسة المهد؟'],[C.bethlehem,C.nazareth,C.jerusalem,C.ramallah],['It is one of the oldest churches still in use.','هي من أقدم الكنائس التي ما زالت مستخدمة.']],
+[['What is the desert in the south called?','ما اسم الصحراء في الجنوب؟'],[['Naqab','النقب'],['Sinai','سيناء'],['Wadi Rum','وادي رم'],['Galilee','الجليل']],['Beersheba is its largest city.','بئر السبع أكبر مدنها.']],
+[['Which of these cities is furthest north?','أي مدينة من هذه هي الأبعد شمالًا؟'],[C.safed,C.jenin,C.nablus,C.jaffa],['It sits high in the hills of Galilee.','تقع عاليًا في جبال الجليل.']],
+[['Which sea is Gaza on?','على أي بحر تقع غزة؟'],[['Mediterranean','البحر المتوسط'],['Red Sea','البحر الأحمر'],['Dead Sea','البحر الميت'],['Black Sea','البحر الأسود']],['Fishing has long been part of life there.','الصيد جزء من حياة أهلها منذ القدم.']],
+[['Which wide, fertile plain is next to Jenin?','أي سهل واسع وخصب يقع بجانب جنين؟'],[['Marj Ibn Amer','مرج ابن عامر'],['The Ghor','الأغوار'],['The Naqab','النقب'],['Wadi Qelt','وادي القلط']],['It stretches between Galilee and the hills of Nablus.','يمتد بين الجليل وجبال نابلس.']],
+[['Which village near Bethlehem is known for its terraces and spring water?','أي قرية قرب بيت لحم تشتهر بمدرجاتها ومياه ينابيعها؟'],[['Battir','بتير'],C.sebastia,['Taybeh','الطيبة'],['Birzeit','بيرزيت']],['It joined the UNESCO World Heritage List in 2014.','أُدرجت في قائمة التراث العالمي لليونسكو عام 2014.']],
+[['Which town near Nablus has Roman columns and ruins?','أي بلدة قرب نابلس فيها أعمدة وآثار رومانية؟'],[C.sebastia,['Battir','بتير'],['Beit Sahour','بيت ساحور'],['Birzeit','بيرزيت']],['King Herod gave the old city a new name, Sebaste.','أطلق الملك هيرودس على المدينة القديمة اسم سبسطي.']],
+[['Which of these cities is furthest south?','أي مدينة من هذه هي الأبعد جنوبًا؟'],[C.hebron,C.nablus,C.jenin,C.tulkarm],['It is south of Jerusalem and Bethlehem.','تقع جنوب القدس وبيت لحم.']]];
+const M=[['Which place did you visit on a school trip?','أي مكان زرتِه في رحلة مدرسية؟'],["Which city's smell or food do you remember most?",'رائحة أو أكل أي مدينة تتذكرين أكثر؟'],['Which road do you know by heart?','أي طريق تحفظينه عن ظهر قلب؟'],['What could you see from the window of your childhood home?','ماذا كنتِ ترين من نافذة بيت طفولتك؟'],['Which place makes you laugh when you remember it?','أي مكان يضحكك كلما تذكرتِه؟'],['Where would you take your friends for one perfect day?','إلى أين تأخذين صديقاتك ليوم مثالي واحد؟']];
+const T={
+title:['Improve your memory, ladies!','بتتذكري فلسطين؟'],intro:['A memory trip through the cities of Palestine. Tap your picture to start.','رحلة ذاكرة بين مدنها. اضغطي على صورتك لتبدئي.'],else:['Someone else? Type your name','اسم آخر؟ اكتبيه هنا'],enter:['Enter','دخول'],
+hi:['Hello, #!','أهلًا يا #!'],best:['Your best score: #','أفضل نتيجة لك: #'],first:['Five short rounds, about 10 minutes. Go at your own speed.','خمس جولات قصيرة، حوالي 10 دقائق. العبي على مهلك.'],play:['Start a new game','ابدئي لعبة جديدة'],cont:['Continue my game','أكملي لعبتي'],mine:['My memories','ذكرياتي'],swap:['Choose another player','اختاري لاعبة أخرى'],leave:['Save and leave','حفظ وخروج'],back:['Back','رجوع'],
+rn:[['Memory map','خريطة الذاكرة'],['Matching pairs','الأزواج المتشابهة'],['On the road','على الطريق'],['Geography','جغرافيا'],['My memories','ذكرياتي']],
+r1:['Watch the cities light up, then tap them in the same order.','راقبي المدن وهي تضيء، ثم اضغطي عليها بنفس الترتيب.'],show:['Show me # cities','أريني # مدن'],watch:['Watch carefully…','ركّزي…'],turn:['Your turn. Tap # cities in order.','دورك. اضغطي على # مدن بالترتيب.'],again:['Almost! Watch the same cities once more.','اقتربتِ! شاهدي نفس المدن مرة أخرى.'],miss:['That was a hard one. The order was: #','كانت صعبة. الترتيب كان: #'],
+r2:['Match each city with what it is known for.','طابقي كل مدينة مع ما تشتهر به.'],card:['Hidden card','بطاقة مخفية'],pair:['# is a pair!','# زوج صحيح!'],nop:['Not a pair. Remember where they are.','ليستا زوجًا. تذكري مكانهما.'],all:['You found them all!','وجدتِها كلها!'],
+r3:['You are going on a trip with 5 stops. You get 10 seconds to remember them.','أنتِ في رحلة من 5 محطات. لديك 10 ثوانٍ لتتذكريها.'],trip:['Show me the trip','أريني الرحلة'],sec:['# seconds','# ثوانٍ'],after:['Which city came right after #?','أي مدينة جاءت مباشرة بعد #؟'],before:['Which city came right before #?','أي مدينة جاءت مباشرة قبل #؟'],nth:['Which city was stop number #?','أي مدينة كانت المحطة رقم #؟'],
+qn:['Question #','سؤال #'],yes:['Correct!','صحيح!'],try:['Not that one. Try once more.','ليست هذه. حاولي مرة أخرى.'],was:['The answer is #.','الجواب هو #.'],next:['Next','التالي'],
+r5:['No points and no wrong answers. What you write stays on this phone.','بلا نقاط ولا إجابات خاطئة. ما تكتبينه يبقى على هذا الهاتف.'],save:['Save and continue','حفظ ومتابعة'],skip:['Skip','تخطي'],
+pts:['# points','# نقطة'],rec:['A new record for you!','رقم قياسي جديد لك!'],strong:['Your strongest round: #','أقوى جولة لك: #'],copy:['Copy my result','انسخي نتيجتي'],copied:['Copied. Paste it in your group chat.','تم النسخ. الصقيها في مجموعة الصديقات.'],nocopy:['Copying did not work. Take a screenshot instead.','لم ينجح النسخ. خذي لقطة شاشة.'],more:['Play again','العبي مرة أخرى'],none:['Nothing here yet. Your answers from round 5 will appear here.','لا شيء هنا بعد. ستظهر هنا إجاباتك من الجولة 5.'],del:['Delete','حذف'],sea:['Mediterranean','البحر المتوسط']};
+const TT=[[.85,['Queen of the Map','ملكة الخريطة']],[.65,['Captain of the Road Trip','قائدة الرحلة']],[.4,['Keeper of the Tea and the Stories','حارسة الشاي والحكايات']],[0,['Explorer Who Loves the Long Way Home','مستكشفة تحب الطريق الأطول']]];
+const MAX=[45,90,45,75],KEY='remember-palestine';
+let D={lang:0,who:null,view:'home',best:{},mem:{},cur:{}},tok=0;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)D={...D,...x,lang:0,who:null,view:'home'}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+const L=a=>a[D.lang],t=(k,v)=>L(T[k]).replace('#',()=>v),city=k=>L(C[k]);
+const nm=()=>P[D.who]?L(P[D.who]):D.who.slice(1);
+const pic=(k,s='')=>P[k]?`<img class="pic ${s}" src="${k}.jpg" alt="">`:`<span class="pic ${s}">${esc(k.slice(1,2))}</span>`;
+const B=(id,x,c='go')=>`<button id="${id}" class="${c}">${x}</button>`;
+const G=()=>D.cur[D.who];
+const wait=(f,ms)=>{const k=tok;setTimeout(()=>k===tok&&f(),ms)};
+const go=(v)=>{D.view=v;draw();scrollTo(0,0)};
+const fresh=()=>{const road=mix(Object.keys(F).concat('ramallah','jenin')).slice(0,5),rq=mix([['after',mix([0,1,2,3])[0]],['before',1+(Math.random()*4|0)],['nth',Math.random()*5|0]]).map(([k,i])=>{const a=k==='after'?i+1:k==='before'?i-1:i;return{k,i,a:road[a],o:mix([road[a],...mix(road.filter((_,j)=>j!==a&&(k==='nth'||j!==i))).slice(0,3)])}});
+ return{r:0,s:0,ph:'ready',tr:0,got:[],pk:[],pts:[0,0,0,0],seq:[3,4,5].map(n=>mix(MAP).slice(0,n)),
+ cards:mix(mix(Object.keys(F)).slice(0,6).flatMap(k=>[[k,0],[k,1]])),open:[],done:[],clean:true,road,rq,gq:mix(Q.map((_,i)=>i)).slice(0,5).map(i=>({i,o:mix([0,1,2,3])})),mq:mix(M.map((_,i)=>i)).slice(0,2),memo:''}};
+const step=n=>{const g=G();g.s++;g.ph='ready';g.tr=0;g.got=[];g.pk=[];if(g.s>=n){g.s=0;g.r++}if(g.r>4)return finish();draw();scrollTo(0,0)};
+const finish=()=>{const g=G();g.sum=g.pts.reduce((a,b)=>a+b);g.rec=g.sum>(D.best[D.who]||0);if(g.rec)D.best[D.who]=g.sum;go('end')};
+const X=(i)=>(i-34.1)/1.85*100,Y=a=>(33.35-a)/2.2*100;
+const poly=s=>s.split(' ').map(p=>{const[a,b]=p.split(',');return(X(+a)*1.578).toFixed(1)+','+(Y(+b)*2.2).toFixed(1)}).join(' ');
+const land='35.10,33.09 35.07,32.93 35.04,32.83 34.96,32.84 34.94,32.70 34.89,32.50 34.85,32.33 34.75,32.05 34.63,31.80 34.54,31.67 34.43,31.53 34.22,31.32 34.27,31.22 34.33,31.1 35.42,31.1 35.46,31.3 35.50,31.5 35.55,31.77 35.53,32.0 35.57,32.2 35.55,32.40 35.57,32.64 35.64,32.70 35.65,32.85 35.62,33.05 35.65,33.24 35.62,33.28 35.55,33.28 35.50,33.09 35.42,33.06 35.32,33.10';
+const map=()=>`<div id="map"><svg viewBox="0 0 157.8 220" aria-hidden="true"><path fill="#f6d9a8" d="M0 0H157.8V220H0z"/><polygon fill="#128a8f" points="0,0 ${poly("35.13,33.35 "+land.split(" ").slice(0,12).join(" "))} 0,206"/><polygon fill="#e9f0c4" stroke="#5f071b" stroke-width="1.6" stroke-linejoin="round" points="${poly(land)}"/><g fill="#128a8f"><polygon points="${poly('35.55,31.77 35.60,31.6 35.57,31.4 35.53,31.32 35.52,31.2 35.44,31.15 35.42,31.25 35.46,31.35 35.45,31.5 35.49,31.7')}"/><ellipse cx="${X(35.59)*1.578}" cy="${Y(32.82)*2.2}" rx="4.5" ry="8.5"/></g><path fill="none" stroke="#128a8f" stroke-width="1.4" d="M${poly('35.58,32.75 35.56,32.5 35.57,32.25 35.54,32.0 35.55,31.75')}"/></svg><span class="sea">${t('sea')}</span>${MAP.map(k=>`<button class="c ${C[k][4]}" id="c-${k}" style="left:${X(C[k][3])}%;top:${Y(C[k][2])}%"><i></i><em></em><span>${city(k)}</span></button>`).join('')}</div>`;
+const r1=()=>{const g=G(),q=g.seq[g.s];if(g.ph==='show')g.ph='ready';
+ $('b').innerHTML=`<p>${t('r1')}</p>${map()}<p id="say" role="status"></p><div id="f"></div>`;
+ const say=s=>$('say').textContent=s,mark=(k,n)=>{const e=$('c-'+k);e.classList.add('lit');e.querySelector('em').textContent=n};
+ const clear=()=>MAP.forEach(k=>{const e=$('c-'+k);e.classList.remove('lit');e.querySelector('em').textContent=''});
+ const ready=()=>{g.ph='ready';g.got=[];$('f').innerHTML=B('sh',t('show',q.length));$('sh').onclick=show;if(g.tr)say(t('again'))};
+ const show=()=>{g.ph='show';clear();$('f').innerHTML='';say(t('watch'));$('map').scrollIntoView({block:'nearest'});let i=0;const n=()=>{clear();if(i===q.length){g.ph='tap';say(t('turn',q.length));return}wait(()=>{mark(q[i],i+1);say(city(q[i]));i++;wait(n,1000)},300)};n()};
+ const fin=()=>{g.ph='done';clear();q.forEach((k,i)=>mark(k,i+1));say(g.win?t('yes')+' +'+(g.tr?10:15):t('miss',q.map(city).join(D.lang?'، ':', ')));$('f').innerHTML=B('nx',t('next'));$('nx').onclick=()=>step(3);head();save()};
+ MAP.forEach(k=>$('c-'+k).onclick=()=>{if(g.ph!=='tap'||g.got.includes(k))return;
+  if(q[g.got.length]===k){g.got.push(k);mark(k,g.got.length);if(g.got.length===q.length){g.win=true;g.pts[0]+=g.tr?10:15;fin()}}
+  else if(g.tr){g.win=false;fin()}else{g.tr=1;clear();ready()}save()});
+ if(g.ph==='tap'){say(t('turn',q.length));g.got.forEach((k,i)=>mark(k,i+1))}else if(g.ph==='done')fin();else ready()};
+const r2=msg=>{const g=G();if(g.open.length===2)g.open=[];const d=g.done.length===6;
+ $('b').innerHTML=`<p>${t('r2')}</p><div class="pairs">${g.cards.map((_,i)=>`<button id="k${i}"></button>`).join('')}</div><p id="say" role="status"></p><div id="f"></div>`;
+ const paint=()=>g.cards.forEach(([k,f],i)=>{const e=$('k'+i),dn=g.done.includes(k),o=dn||g.open.includes(i);e.className=dn?'ok':o?'up':'dn';e.textContent=o?(f?L(F[k]):city(k)):'';o?e.removeAttribute('aria-label'):e.setAttribute('aria-label',t('card')+' '+(i+1))});
+ const end=()=>{$('f').innerHTML=B('nx',t('next'));$('nx').onclick=()=>step(1);$('say').textContent=t('all')};
+ g.cards.forEach(([k],i)=>$('k'+i).onclick=()=>{if(g.open.length>1||g.open.includes(i)||g.done.includes(k))return;g.open.push(i);paint();if(g.open.length<2)return;
+  if(g.cards[g.open[0]][0]===k){g.done.push(k);g.pts[1]+=g.clean?15:10;g.clean=true;g.open=[];paint();$('say').textContent=t('pair',city(k)+' + '+L(F[k]));head();if(g.done.length===6)end()}
+  else{g.clean=false;$('say').textContent=t('nop');wait(()=>{g.open=[];paint()},1500)}save()});
+ paint();if(d)end()};
+const ask=(q,o,a,fact,ri,n)=>{const g=G(),win=g.pk.includes(a),d=win||g.pk.length>1;
+ $('b').innerHTML=`<p>${t('qn',(g.s+(ri===2?0:1))+' / '+(ri===2?3:5))}</p><h2>${q}</h2><div class="g">${o.map(([k,x],i)=>`<button id="o${i}" ${d||g.pk.includes(k)?'disabled':''} class="${d&&k===a?'ok':g.pk.includes(k)?'no':''}">${x}</button>`).join('')}</div><p id="say" role="status">${d?(win?t('yes')+' +'+(g.pk.length>1?10:15):t('was',o.find(x=>x[0]===a)[1]))+' '+fact:g.pk.length?t('try'):''}</p>${d?B('nx',t('next')):''}`;
+ o.forEach(([k],i)=>$('o'+i).onclick=()=>{g.pk.push(k);if(k===a)g.pts[ri]+=g.pk.length>1?10:15;draw();$('nx')?.focus()});if(d)$('nx').onclick=()=>step(n)};
+const r3=()=>{const g=G();if(!g.s){
+  if(g.ph!=='show'){$('b').innerHTML=`<p>${t('r3')}</p>`+B('tr',t('trip'));$('tr').onclick=()=>{g.ph='show';g.left=10;draw()};return}
+  $('b').innerHTML=`<ol>${g.road.map(k=>`<li>${city(k)}</li>`).join('')}</ol><p id="say"></p>`;
+  const tick=()=>{$('say').textContent=t('sec',g.left);if(g.left--<=0)return step(4);wait(tick,1000)};return tick()}
+ const q=g.rq[g.s-1];ask(t(q.k,q.k==='nth'?q.i+1:city(g.road[q.i])),q.o.map(k=>[k,city(k)]),q.a,'',2,4)};
+const r4=()=>{const g=G(),x=g.gq[g.s],q=Q[x.i];ask(L(q[0]),x.o.map(i=>[i,L(q[1][i])]),0,L(q[2]),3,5)};
+const r5=()=>{const g=G(),i=g.mq[g.s];$('b').innerHTML=`<p>${t('r5')}</p><label for="memo">${L(M[i])}</label><textarea id="memo" rows="4" maxlength="1000"></textarea>${B('sv',t('save'))}${B('sk',t('skip'),'alt')}`;
+ $('memo').value=g.memo;$('memo').oninput=e=>{g.memo=e.target.value;save()};
+ $('sv').onclick=()=>{if(g.memo.trim())(D.mem[D.who]??=[]).unshift([i,g.memo.trim()]);g.memo='';step(2)};$('sk').onclick=()=>{g.memo='';step(2)}};
+const head=()=>{$('hd').textContent=D.who&&D.view==='play'?nm()+' · '+t('pts',G().pts.reduce((a,b)=>a+b)):''};
+function draw(){tok++;document.documentElement.lang=D.lang?'ar':'en';document.documentElement.dir=D.lang?'rtl':'ltr';head();const v=D.view;
+ if(v==='home'){m.innerHTML=`<div class="hero"><h1>${t('title')}</h1><p>${t('intro')}</p></div><div class="who">${Object.keys(P).map(k=>`<button id="p-${k}">${pic(k)}${L(P[k])}</button>`).join('')}</div><form class="other" id="fm"><input id="nm" maxlength="20" autocomplete="off" aria-label="${t('else')}" placeholder="${t('else')}"><button>${t('enter')}</button></form>`;
+  const pick=k=>{D.who=k;go('me')};for(const k in P)$('p-'+k).onclick=()=>pick(k);$('fm').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim();if(n)pick('~'+n)}}
+ else if(v==='me'){const g=G(),b=D.best[D.who],on=g&&g.sum===undefined;m.innerHTML=`<div class="card"><div class="row">${pic(D.who,'s')}<div><h2>${esc(t('hi',nm()))}</h2><p>${b?t('best',b):t('first')}</p></div></div>${on?B('ct',t('cont')):''}${B('nw',t('play'),on?'alt':'go')}${B('mm',t('mine'),'alt')}${B('sw',t('swap'),'alt')}</div>`;
+  if(on)$('ct').onclick=()=>go('play');$('nw').onclick=()=>{D.cur[D.who]=fresh();go('play')};$('mm').onclick=()=>go('mem');$('sw').onclick=()=>{D.who=null;go('home')}}
+ else if(v==='play'){const g=G();m.innerHTML=`<div class="card"><h2>${g.r+1}. ${L(T.rn[g.r])}</h2><div id="b"></div></div>${B('lv',t('leave'),'alt')}`;$('lv').onclick=()=>go('me');[r1,r2,r3,r4,r5][g.r]()}
+ else if(v==='mem'){const a=D.mem[D.who]||[];m.innerHTML=`<div class="card"><h2>${t('mine')}</h2>${a.map(([i,x],j)=>`<div class="mem"><b>${L(M[i])}</b><p>${esc(x)}</p><button id="d${j}">${t('del')}</button></div>`).join('')||`<p>${t('none')}</p>`}${B('bk',t('back'))}</div>`;a.forEach((_,j)=>$('d'+j).onclick=()=>{a.splice(j,1);draw()});$('bk').onclick=()=>go('me')}
+ else{const g=G(),r=g.pts.map((p,i)=>p/MAX[i]),ti=L(TT.find(x=>g.sum/255>=x[0])[1]),bi=r.indexOf(Math.max(...r));
+  m.innerHTML=`<div class="card"><div class="row">${pic(D.who,'s')}<div><h2>${esc(nm())}</h2><p><b>${ti}</b></p></div></div><div class="big"><bdi dir="ltr">${g.sum} / 255</bdi></div><p>${g.rec?t('rec'):t('best',D.best[D.who]||0)}</p>${r.map((x,i)=>`<div class="bar"><span>${L(T.rn[i])}</span><div><i style="width:${x*100}%"></i></div></div>`).join('')}${g.sum?`<p>${t('strong',L(T.rn[bi]))}</p>`:''}${B('cp',t('copy'))}<p id="say" role="status"></p>${B('ag',t('more'),'alt')}${B('hm',t('back'),'alt')}</div>`;
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(`${t('title')}\n${nm()}: \u2066${g.sum} / 255\u2069\n${ti}`);$('say').textContent=t('copied')}catch{$('say').textContent=t('nocopy')}};
+  $('ag').onclick=()=>{D.cur[D.who]=fresh();go('play')};$('hm').onclick=()=>go('me')}
+ save()}
+const h=window.claude?.hot;h?.snapshot?.(()=>({who:D.who,view:D.view,cur:D.cur}));
+const boot=d=>{if(d?.view)Object.assign(D,d);draw()};draw();if(h?.ready)h.ready(boot);else if(h?.data)boot(h.data);
+}</script></body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Deep dive quiz</title>
+<meta name="claude:search" content="A trivia quiz game for phones. Pick a topic and answer ten multiple-choice questions; each right answer takes a yellow submarine deeper past sea creatures toward treasure, and three wrong answers end the dive. Illustrated ocean scene with big tap buttons. Also a general knowledge game or trivia app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#ffe9c9;color:#07333f;font:500 17px/1.4 'Baloo 2',ui-rounded,system-ui,sans-serif}
+#app{min-height:100%;display:grid;grid-template-rows:minmax(230px,40vh) auto;align-content:start}
+#sea{position:relative;overflow:hidden;background:#04293d}
+#sea svg{position:absolute;inset:0;width:100%;height:100%}
+#world{transition:transform 1.3s cubic-bezier(.3,.1,.2,1)}
+#sub{animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(7px)}}
+#hud{position:absolute;inset:12px 16px auto;display:flex;justify-content:space-between;align-items:start;color:#fff}
+#depth{font-size:34px;font-weight:800;line-height:1;text-shadow:0 2px 0 #07333f}
+#air{display:flex;gap:6px;background:#07333f;border-radius:99px;padding:6px 12px;align-items:center;font-size:15px}
+#air i{width:12px;height:20px;border-radius:5px;background:#ffcf33}#air i.x{background:#3b6470}
+main{padding:20px max(16px,4vw) 28px;width:100%;max-width:680px;margin:auto}
+h1{font-size:clamp(34px,8vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:4px 0 14px;font-weight:700;text-wrap:balance}
+p{margin:0 0 14px}small{font-size:15px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:700 18px/1.2 'Baloo 2',ui-rounded,system-ui,sans-serif;min-height:56px;padding:10px 14px;border:0;border-radius:16px;background:#fff;color:inherit;box-shadow:0 4px 0 #e2bd86;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #e2bd86}
+button:focus-visible{outline:3px solid #07333f;outline-offset:3px}
+.go{width:100%;background:#ff6b4a;color:#2b0a02;box-shadow:0 4px 0 #b93c20;margin-top:4px}
+.ok,.no{color:#07333f}.ok{background:#ffcf33;box-shadow:0 4px 0 #c79400}.no{background:#f4b5a5;box-shadow:0 4px 0 #cf8370}
+button:disabled{cursor:default;opacity:1}
+#say{margin:16px 0 12px}#say:empty{display:none}
+@media(min-width:900px){#app{height:100%;grid-template:100%/1.1fr 1fr}main{overflow:auto;max-height:100%}}
+@media(prefers-reduced-motion:reduce){#world{transition:none}#sub{animation:none}}
+</style></head><body><div id="app">
+<div id="sea"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27c3c8"/><stop offset=".3" stop-color="#0b83a6"/><stop offset=".65" stop-color="#0a4470"/><stop offset="1" stop-color="#04293d"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a"/><stop offset="1" stop-color="#ffe9c9"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf5e"/><stop offset="1" stop-color="#f2a900"/></linearGradient></defs>
+<g id="world">
+<path fill="url(#s)" d="M-400-200H800V130H-400z"/><circle cx="315" cy="62" r="30" fill="#ff6b4a"/>
+<path fill="#e58e69" d="M-400 130V95Q-100 60 40 92T150 122V130z"/>
+<path fill="url(#w)" d="M-400 118Q-350 106-300 118T-200 118T-100 118T0 118T100 118T200 118T300 118T400 118T500 118T600 118T700 118T800 118V1800H-400z"/>
+<path fill="#fff" opacity=".1" d="M60 120H120L40 560H-90zM230 120H270L330 500H250z"/>
+<g id="life"></g>
+<path fill="#0b3b4a" d="M-400 1640Q-150 1560 60 1625T420 1605T800 1630V1900H-400z"/><path fill="#d9a55f" d="M-400 1690Q-100 1630 200 1660T800 1650V2000H-400z"/>
+<g transform="translate(305 1655)"><path fill="#7a3b1d" d="M-42 0H42V44H-42z"/><path fill="#a65328" d="M-42 0Q-42-36 0-36T42 0z"/><path fill="#ffcf33" d="M-34-2Q-20-18-8-8T14-10T34-2V6H-34zM-7 6H7V24H-7z"/><path fill="#4f2310" d="M22 6H42V44H22z"/></g>
+</g>
+<g transform="translate(200 160)"><g id="sub">
+<path fill="#fff6c4" opacity=".28" d="M62 2L260-48V70L62 18z"/>
+<path fill="#b93c20" d="M-78-26L-56-6V14L-78 32Q-90 2-78-26z"/>
+<path fill="#ff6b4a" d="M-22-34H24L18-56Q0-62-16-56z"/><path fill="none" stroke="#07333f" stroke-width="6" stroke-linecap="round" d="M4-58V-78H20"/>
+<path fill="url(#b)" d="M-66 2C-66-28-32-38 8-38S68-22 68 4 44 42 4 42-66 30-66 2z"/><path fill="#c97f00" d="M-65 10C-40 30 30 32 67 10 62 32 40 42 4 42S-60 34-65 10z"/>
+<g fill="#07333f"><circle cx="34" cy="-4" r="19"/><circle cx="-8" cy="-4" r="12"/><circle cx="-39" cy="-3" r="9"/></g>
+<g fill="#8fe6ea"><circle cx="34" cy="-4" r="14"/><circle cx="-8" cy="-4" r="8"/><circle cx="-39" cy="-3" r="5"/></g>
+<circle cx="35" cy="0" r="9" fill="#a65328"/><circle cx="32" cy="-2" r="1.7"/><circle cx="39" cy="-2" r="1.7"/><path fill="none" stroke="#2b0a02" stroke-width="1.6" d="M31 3Q35 7 39 3"/>
+</g></g></svg>
+<div id="hud"><div id="depth">0 m</div><div id="air" role="img"></div></div></div>
+<main id="m"></main></div>
+<script>{
+const Q={
+Nature:[["Which animal has three hearts?","Octopus","Dolphin","Crocodile","Penguin","Two hearts serve the gills and one serves the rest of the body."],
+["What is the largest animal on Earth?","Blue whale","African elephant","Whale shark","Giraffe","Blue whales can grow to about 30 metres long."],
+["Which bird can fly backwards?","Hummingbird","Eagle","Owl","Sparrow","Its wings trace a figure of eight, giving lift both ways."],
+["What do bees collect to make honey?","Nectar","Sap","Dew","Seeds","They thicken nectar in the hive until it becomes honey."],
+["What is a group of lions called?","Pride","Pack","Herd","Flock","Lionesses in a pride are usually related."],
+["Which mammal can truly fly?","Bat","Flying squirrel","Sugar glider","Lemur","The others glide; only bats flap their way through the air."],
+["What is the fastest land animal?","Cheetah","Lion","Horse","Ostrich","Cheetahs can reach about 100 km/h in short sprints."],
+["What do pandas mostly eat?","Bamboo","Fish","Fruit","Grass","A panda can spend half its day eating bamboo."],
+["How many legs does a spider have?","Eight","Six","Ten","Twelve","Insects have six, so spiders are not insects."],
+["Which gas do plants take in to make food?","Carbon dioxide","Oxygen","Nitrogen","Helium","With water and sunlight they turn it into sugar."]],
+World:[["What is the capital of Australia?","Canberra","Sydney","Melbourne","Perth","It was built as a compromise between Sydney and Melbourne."],
+["Which is the largest ocean?","Pacific","Atlantic","Indian","Arctic","It covers about a third of the planet's surface."],
+["In which country is Petra?","Jordan","Egypt","Greece","Turkey","The Nabataeans carved the city into pink sandstone."],
+["Which is the smallest country by area?","Vatican City","Monaco","Malta","San Marino","It covers less than half a square kilometre."],
+["Which continent has the most countries?","Africa","Asia","Europe","South America","It has 54 United Nations member states."],
+["What is the highest mountain above sea level?","Everest","K2","Kilimanjaro","Mont Blanc","Its summit is about 8,849 metres high."],
+["Which city lies on two continents?","Istanbul","Cairo","Athens","Dubai","The Bosphorus strait divides its European and Asian sides."],
+["Machu Picchu is in which country?","Peru","Mexico","Chile","Bolivia","The Inca built it in the 15th century."],
+["What is the currency of Japan?","Yen","Won","Yuan","Baht","The word yen means round object."],
+["Which country is shaped like a boot?","Italy","Portugal","Norway","Vietnam","Sicily sits just off the toe."]],
+Space:[["Which planet is closest to the Sun?","Mercury","Venus","Mars","Earth","A year there lasts just 88 Earth days."],
+["Which is the largest planet in our solar system?","Jupiter","Saturn","Neptune","Earth","More than 1,000 Earths would fit inside."],
+["Who first walked on the Moon?","Neil Armstrong","Buzz Aldrin","Yuri Gagarin","John Glenn","He stepped out on 20 July 1969, US time."],
+["What is the Sun?","A star","A planet","A comet","A moon","It holds over 99% of the solar system's mass."],
+["Which planet is called the Red Planet?","Mars","Venus","Jupiter","Mercury","Iron oxide, or rust, colours its surface."],
+["What is the hottest planet?","Venus","Mercury","Mars","Jupiter","Its thick atmosphere traps heat, at around 465°C."],
+["About how long does sunlight take to reach Earth?","8 minutes","1 second","1 hour","1 day","Light covers the 150 million km in about 500 seconds."],
+["What is our galaxy called?","Milky Way","Andromeda","Orion","Sombrero","Andromeda is the nearest large galaxy to ours."],
+["What mainly causes ocean tides?","The Moon's gravity","Wind","Earth's heat","Fish","The Sun helps too, but less than the Moon."],
+["Who was the first person in space?","Yuri Gagarin","Neil Armstrong","Valentina Tereshkova","Alan Shepard","He orbited Earth on 12 April 1961."]],
+Food:[["What is the main ingredient of hummus?","Chickpeas","Lentils","Potatoes","White beans","Its Arabic name simply means chickpeas."],
+["Which spice comes from a crocus flower?","Saffron","Cinnamon","Turmeric","Cumin","Each flower gives just three red threads."],
+["Which country does sushi come from?","Japan","Thailand","China","Korea","The word refers to the seasoned rice, not the fish."],
+["What is tofu made from?","Soybeans","Rice","Milk","Wheat","Soy milk is curdled and pressed into blocks."],
+["Which nut is used in classic marzipan?","Almond","Walnut","Cashew","Pistachio","It is ground almonds mixed with sugar."],
+["What fruit is dried to make raisins?","Grapes","Plums","Figs","Dates","Dried plums are prunes."],
+["What is guacamole made from?","Avocado","Peas","Cucumber","Green pepper","The recipe goes back to the Aztecs."],
+["Which bean is chocolate made from?","Cocoa","Coffee","Vanilla","Kidney","The beans grow in pods on the cacao tree."],
+["What makes bread dough rise?","Yeast","Salt","Oil","Sugar","Yeast releases carbon dioxide, which fills the dough with bubbles."],
+["Paella comes from which country?","Spain","Italy","Brazil","France","It began in the region around Valencia."]]};
+const $=i=>document.getElementById(i),m=$('m'),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let best=0;try{best=+localStorage.getItem('dive-best')||0}catch{}
+let S={v:'home',depth:0,air:3};
+const fish=(x,y,c,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)"><path fill="${c}" d="M-26 0Q0-24 26 0Q0 24-26 0zM-20 0L-42-15V15z"/><circle cx="13" cy="-3" r="3" fill="#07333f"/></g>`;
+const at=(d,x,s)=>`<g transform="translate(${x} ${160+d*1.25})">${s}</g>`;
+$('life').innerHTML=
+at(130,90,fish(0,-50,'#ff6b4a')+fish(-30,-10,'#ffcf33')+fish(20,40,'#ff6b4a'))+
+at(230,310,'<g><path fill="#2a7d5a" d="M-40-8Q-70-30-60 4zM20-8Q40-50 56-34 50-10 30 4zM-20 10Q-40 40-14 34z"/><circle cx="54" cy="0" r="13" fill="#59b07f"/><ellipse rx="44" ry="26" fill="#a65328"/><path fill="#d18a4e" d="M-20-14H-2L4 2-10 10-24 2zM8-16H24L30-2 14 2z"/><circle cx="59" cy="-3" r="2.5"/></g>')+
+at(370,80,[0,55].map((x,i)=>`<g transform="translate(${x-25} ${i*50-30})"><path fill="none" stroke="#ffc1d5" stroke-width="4" d="M-16 0Q-24 24-14 46M-4 0Q-12 28 0 54M10 0Q2 24 14 46"/><path fill="#ff8fb3" d="M-26 4Q-24-32 0-32T26 4Q13-4 0 4T-26 4z"/></g>`).join(''))+
+at(530,320,'<path fill="#6b7fa8" d="M-80 0Q-20-44 50-4L82-28 74 4 84 30 50 8Q-20 34-80 0z"/><path fill="#c5d0e6" d="M-78 3Q-20 14 48 6-20 34-78 3z"/><path fill="#6b7fa8" d="M-16-22L10-52 16-18z"/><circle cx="-54" cy="-6" r="3.5"/>')+
+at(690,62,'<path fill="none" stroke="#e8573a" stroke-width="9" stroke-linecap="round" d="M-24 10Q-50 40-34 66M-10 14Q-20 46-8 74M8 14Q18 46 8 74M22 10Q50 40 36 66"/><path fill="#ff6b4a" d="M-32 6Q-38-52 0-52T32 6Q0 32-32 6z"/><circle cx="-11" cy="-8" r="8" fill="#fff"/><circle cx="11" cy="-8" r="8" fill="#fff"/><circle cx="-9" cy="-7" r="4"/><circle cx="13" cy="-7" r="4"/>')+
+at(870,315,'<circle cx="-62" cy="-38" r="22" fill="#ffef9a" opacity=".25"/><path fill="none" stroke="#8b6a9e" stroke-width="4" d="M-10-26Q-40-70-62-40"/><circle cx="-62" cy="-38" r="8" fill="#ffef9a"/><path fill="#8b6a9e" d="M-48-6Q-30-42 14-30 40-22 48 0L74-20V26L46 8Q20 46-20 36L-46 22-14 8z"/><path fill="#fff" d="M-46-4L-40 8-34-1-28 9-22 2-14 8z"/><circle cx="-14" cy="-14" r="6" fill="#fff"/><circle cx="-16" cy="-14" r="3"/>')+
+at(985,70,fish(-10,-30,'#8fe6ea')+fish(25,20,'#8fe6ea'));
+const btn=(id,t,c='')=>`<button id="${id}" class="${c}">${t}</button>`;
+const start=t=>{const p=t==='Mixed'?Object.values(Q).flat():Q[t];S={v:'q',t,qs:mix(p).slice(0,10).map(q=>({q:q[0],r:q[1],o:mix(q.slice(1,5)),f:q[5]})),i:0,depth:0,air:3,run:0,right:0,pick:null};draw()};
+const pick=k=>{if(S.pick!==null)return;const q=S.qs[S.i];S.pick=k;S.got=0;
+ if(q.o[k]===q.r){S.right++;S.run++;S.got=S.run%3?100:150;S.depth+=S.got}else{S.run=0;S.air--}
+ draw();const n=$('next');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})};
+const next=()=>{if(!S.air||S.i===S.qs.length-1){S.v='end';S.rec=S.depth>best;if(S.rec){best=S.depth;try{localStorage.setItem('dive-best',best)}catch{}}}else{S.i++;S.pick=null}draw();scrollTo(0,0)};
+function draw(){
+ $('depth').textContent=S.depth+' m';$('world').style.transform=`translateY(${-S.depth*1.25}px)`;
+ $('air').innerHTML='Air '+[0,1,2].map(i=>`<i class="${i<S.air?'':'x'}"></i>`).join('');$('air').ariaLabel=S.air+' of 3 air tanks left';
+ if(S.v==='home'){m.innerHTML=`<h1>Deep dive quiz</h1><p>Right answers take you deeper. Three wrong ones and you're out of air. Pick a topic to dive.</p><div class="g">${Object.keys(Q).map(t=>btn('t-'+t,t)).join('')}</div><p></p>${btn('t-Mixed','Mix them all','go')}${best?`<p style="margin-top:16px">Your deepest dive: ${best} m</p>`:''}`;
+  for(const t of [...Object.keys(Q),'Mixed'])$('t-'+t).onclick=()=>start(t)}
+ else if(S.v==='q'){const q=S.qs[S.i],d=S.pick!==null,ok=d&&q.o[S.pick]===q.r;
+  m.innerHTML=`<small>${S.t}, question ${S.i+1} of ${S.qs.length}</small><h2>${q.q}</h2><div class="g">${q.o.map((o,k)=>`<button id="o${k}" ${d?'disabled':''} class="${d?(o===q.r?'ok':k===S.pick?'no':''):''}">${o}</button>`).join('')}</div><p id="say" role="status">${d?`<b>${ok?`Correct! Down ${S.got} m${S.got>100?', with a bonus for three in a row':''}.`:`Not quite. It's ${q.r}.`}</b> ${q.f}`:''}</p>${d?btn('next',!S.air||S.i===S.qs.length-1?'See your result':'Next question','go'):''}`;
+  q.o.forEach((_,k)=>$('o'+k).onclick=()=>pick(k));if(d)$('next').onclick=next}
+ else{m.innerHTML=`<h1>${S.depth>=1150?'You found the treasure!':S.air?'What a dive!':'Out of air!'}</h1><p>You reached ${S.depth} m with ${S.right} right ${S.right===1?'answer':'answers'}. ${S.rec?'That is your new record.':`Your record is ${best} m.`}${S.depth<1150?' The treasure is at 1150 m.':''}</p>${btn('again','Dive again','go')}<p></p>${btn('home','Choose another topic')}`;
+  $('again').onclick=()=>start(S.t);$('home').onclick=()=>{S={v:'home',depth:0,air:3};draw()}}}
+const h=window.claude?.hot;h?.snapshot?.(()=>S);
+const boot=d=>{if(d?.v)S=d;draw()};
+draw();if(h?.ready)h.ready(boot);else if(h?.data)boot(h.data);
+}</script></body></html>
