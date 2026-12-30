@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Improve your memory, ladies</title>
-<meta name="claude:search" content="A solo memory game for a group of friends about the geography of Palestine. Each player taps her photo icon, then plays five rounds: repeating cities on a map, matching pairs, recalling a road trip, geography questions and personal memories. Deep red with embroidery patterns. Also a brain training or trivia game.">
+<meta name="claude:search" content="A solo memory game for a group of friends about the geography of Palestine. Each player taps her icon, then plays five rounds: repeating cities on a map, matching pairs, recalling a road trip, geography questions and personal memories. Deep red with embroidery patterns. Also a brain training or trivia game.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Lalezar&display=swap">
 <style>
@@ -77,7 +78,7 @@ const Q=[
 [['Which of these cities is furthest south?','أي مدينة من هذه هي الأبعد جنوبًا؟'],[C.hebron,C.nablus,C.jenin,C.tulkarm],['It is south of Jerusalem and Bethlehem.','تقع جنوب القدس وبيت لحم.']]];
 const M=[['Which place did you visit on a school trip?','أي مكان زرتِه في رحلة مدرسية؟'],["Which city's smell or food do you remember most?",'رائحة أو أكل أي مدينة تتذكرين أكثر؟'],['Which road do you know by heart?','أي طريق تحفظينه عن ظهر قلب؟'],['What could you see from the window of your childhood home?','ماذا كنتِ ترين من نافذة بيت طفولتك؟'],['Which place makes you laugh when you remember it?','أي مكان يضحكك كلما تذكرتِه؟'],['Where would you take your friends for one perfect day?','إلى أين تأخذين صديقاتك ليوم مثالي واحد؟']];
 const T={
-title:['Improve your memory, ladies!','بتتذكري فلسطين؟'],intro:['A memory trip through the cities of Palestine. Tap your picture to start.','رحلة ذاكرة بين مدنها. اضغطي على صورتك لتبدئي.'],else:['Someone else? Type your name','اسم آخر؟ اكتبيه هنا'],enter:['Enter','دخول'],
+title:['Improve your memory, ladies!','بتتذكري فلسطين؟'],intro:['A memory trip through the cities of Palestine. Tap your name to start.','رحلة ذاكرة بين مدنها. اضغطي على صورتك لتبدئي.'],else:['Someone else? Type your name','اسم آخر؟ اكتبيه هنا'],enter:['Enter','دخول'],
 hi:['Hello, #!','أهلًا يا #!'],best:['Your best score: #','أفضل نتيجة لك: #'],first:['Five short rounds, about 10 minutes. Go at your own speed.','خمس جولات قصيرة، حوالي 10 دقائق. العبي على مهلك.'],play:['Start a new game','ابدئي لعبة جديدة'],cont:['Continue my game','أكملي لعبتي'],mine:['My memories','ذكرياتي'],swap:['Choose another player','اختاري لاعبة أخرى'],leave:['Save and leave','حفظ وخروج'],back:['Back','رجوع'],
 rn:[['Memory map','خريطة الذاكرة'],['Matching pairs','الأزواج المتشابهة'],['On the road','على الطريق'],['Geography','جغرافيا'],['My memories','ذكرياتي']],
 r1:['Watch the cities light up, then tap them in the same order.','راقبي المدن وهي تضيء، ثم اضغطي عليها بنفس الترتيب.'],show:['Show me # cities','أريني # مدن'],watch:['Watch carefully…','ركّزي…'],turn:['Your turn. Tap # cities in order.','دورك. اضغطي على # مدن بالترتيب.'],again:['Almost! Watch the same cities once more.','اقتربتِ! شاهدي نفس المدن مرة أخرى.'],miss:['That was a hard one. The order was: #','كانت صعبة. الترتيب كان: #'],
@@ -93,7 +94,8 @@ try{const x=JSON.parse(localStorage.getItem(KEY));if(x)D={...D,...x,lang:0,who:n
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 const L=a=>a[D.lang],t=(k,v)=>L(T[k]).replace('#',()=>v),city=k=>L(C[k]);
 const nm=()=>P[D.who]?L(P[D.who]):D.who.slice(1);
-const pic=(k,s='')=>P[k]?`<img class="pic ${s}" src="${k}.jpg" alt="">`:`<span class="pic ${s}">${esc(k.slice(1,2))}</span>`;
+const PHOTOS=false; // true shows <name>.jpg files; false shows first letters
+const pic=(k,s='')=>P[k]&&PHOTOS?`<img class="pic ${s}" src="${k}.jpg" alt="">`:`<span class="pic ${s}" aria-hidden="true">${esc(P[k]?L(P[k])[0]:k[1].toUpperCase())}</span>`;
 const B=(id,x,c='go')=>`<button id="${id}" class="${c}">${x}</button>`;
 const G=()=>D.cur[D.who];
 const wait=(f,ms)=>{const k=tok;setTimeout(()=>k===tok&&f(),ms)};
